@@ -4,7 +4,7 @@
 
 The instructor guide (PDF pages 14–16; slides 19–20) requires Home, Log, Design, Results, Reading, and Appendix. These pages remain in place; the three requested source categories are sections of Reading. Laramee's reading guide (page 3) supplies the contribution, implementation, related-work, and data fields below.
 
-Source-access checks below were performed by Codex on **2026-10-14**; the reading records and overview summaries were updated on **2026-11-12**. No fresh link verification is claimed for November. A working link or AI summary does not mean the user has read the source. On 2026-10-14, the user identified five reviewed sources. On 2026-11-12, the user confirmed reading all originally supplied sites; see the confirmed-source table below. Exact reading dates and sections were not supplied. Dates not established on a source are left unspecified. No experiments or results have been completed.
+Codex checked access to the original sources on **2026-10-14**, and the reading records and overview summaries were updated on **2026-11-12**. A working link or AI summary does not mean the user has read the source. On 2026-10-14, the user identified five reviewed sources. On 2026-11-12, the user confirmed reading all originally supplied sites; see the confirmed-source table below. Exact reading dates and sections were not supplied. Dates not established on a source are left unspecified. The completed parameter sweeps are documented in [Results](Results.md).
 
 ## Sources to read
 
@@ -238,6 +238,16 @@ On 2026-11-12, the user confirmed reading all eleven summaries and approved them
 - **Related work:** Links to uncertainty-analysis subsections in the handbook; those links do not imply completed reading of their contents.
 - **Project relevance and limitations:** Helps distinguish random measurement noise, systematic bias, and uncertainty from position-error metrics. The simulated noise standard deviation is an input assumption; observed RMSE is a computed metric. This distinction is proposed project interpretation, not a radar finding reported by the overview.
 - **User reading status:** Read, confirmed by the user on 2026-11-12 (all originally supplied sites). Actual reading dates and detailed coverage not supplied; personal source connections appear below where provided; AI summary reviewed and approved by the user on 2026-11-12.
+
+### Experimental design, random generation, and plotting
+
+The user confirmed reading and reviewing these five sources and approved them for project use on **2026-12-01**. The summaries describe their relevance to the completed sweeps.
+
+- **NIST**. Explains how to choose controlled factors and measured responses. The sweeps varied noise, update interval, or target speed one at a time and measured position error. [What Is Experimental Design?](https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm)
+- **NIST**. Illustrates replication at each level of a factor. The sweeps used seeds 0–29 at every condition, running the levels and seeds in their configured order. [Completely Randomized Designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm)
+- **NumPy**. Documents the seed argument to `default_rng`. Each run used its recorded seed to initialize the generator for Gaussian coordinate noise. [Random Generator](https://numpy.org/doc/stable/reference/random/generator.html)
+- **Matplotlib**. Shows how to display multiple labelled series on the same axes. Each sweep plot shows mean per-run RMSE in metres for all steps, update steps, and between-update steps, with error bars showing sample standard deviation across seeds. [Quick Start Guide](https://matplotlib.org/stable/users/explain/quick_start.html)
+- **Matplotlib**. Documents `Figure.savefig`, which the sweep script used to export `noise_sweep.png`, `update_interval_sweep.png`, and `target_speed_sweep.png` to `paper/figures/`. [Saving figures](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html)
 
 ## Course materials reviewed by Codex
 
