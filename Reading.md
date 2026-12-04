@@ -89,6 +89,8 @@ Only the five additional Codex-suggested sources remain here. Their source readi
 
 The user confirmed reading all originally supplied source links on **2026-11-12**. Five were previously confirmed reviewed on 2026-10-14. These are confirmation dates, not invented reading dates. Specific lecture parts, subsections, and completion of linked exercises were not supplied. Personal source connections were added on 2026-11-13 under My research notes.
 
+The table covers the original eleven sources. The five December 1 sweep sources and six visualization sources reviewed on December 3 are recorded in the subsections below.
+
 | ID | Source read by the user | Latest confirmation | AI summary status |
 | --- | --- | --- | --- |
 | R1 | [ROOT MEAN SQUARE ERROR](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/rms.htm) | 2026-11-12 | Approved 2026-11-12 |
@@ -248,6 +250,17 @@ The user confirmed reading and reviewing these five sources and approved them fo
 - **NumPy**. Documents the seed argument to `default_rng`. Each run used its recorded seed to initialize the generator for Gaussian coordinate noise. [Random Generator](https://numpy.org/doc/stable/reference/random/generator.html)
 - **Matplotlib**. Shows how to display multiple labelled series on the same axes. Each sweep plot shows mean per-run RMSE in metres for all steps, update steps, and between-update steps, with error bars showing sample standard deviation across seeds. [Quick Start Guide](https://matplotlib.org/stable/users/explain/quick_start.html)
 - **Matplotlib**. Documents `Figure.savefig`, which the sweep script used to export `noise_sweep.png`, `update_interval_sweep.png`, and `target_speed_sweep.png` to `paper/figures/`. [Saving figures](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.savefig.html)
+
+### Interactive visualization
+
+The user reported reading and reviewing all six Matplotlib pages on **December 3, 2026**, and sharing the links on December 4. The notes relate them to the Issue #10 visualizer.
+
+- **Widgets API.** Provides the widget reference for the visualizer's time slider and play/pause button. [Matplotlib widgets](https://matplotlib.org/stable/api/widgets_api.html)
+- **Slider example.** Demonstrates registering a change callback and redrawing a plot. The visualizer uses that pattern to update the true and held position markers and the error readout. [Slider example](https://matplotlib.org/stable/gallery/widgets/slider_demo.html)
+- **Interactive figures and event loops.** Explains how the GUI event loop handles input and redraws. The visualizer calls `plt.show()` to display the window and `draw_idle()` to request a redraw after a frame update. [Interactive figures and asynchronous programming](https://matplotlib.org/stable/users/explain/figure/interactive_guide.html)
+- **Timer API.** Documents timer intervals, callbacks, and start/stop controls. The visualizer registers a callback that advances the slider during playback. [TimerBase](https://matplotlib.org/stable/api/backend_bases_api.html#matplotlib.backend_bases.TimerBase)
+- **Button API.** Documents `on_clicked`, which the visualizer uses to toggle playback. [Matplotlib Button](https://matplotlib.org/stable/api/_as_gen/matplotlib.widgets.Button.html)
+- **Slider API.** Documents `valstep` and `on_changed`. The visualizer uses one-second increments and updates the displayed frame when the selected time changes. [Matplotlib Slider](https://matplotlib.org/stable/api/_as_gen/matplotlib.widgets.Slider.html)
 
 ## Course materials reviewed by Codex
 
