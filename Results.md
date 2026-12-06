@@ -41,6 +41,20 @@ Error bars show one sample standard deviation of per-run RMSE across seeds.
 
 ![RMSE by target speed with 1 m noise standard deviation and a 5-step update interval.](figures/target_speed_sweep.png)
 
+## Interactive visualizer
+
+These screenshots show the existing Matplotlib interface using the default scenario of 1 m noise standard deviation per coordinate, a 3-second update interval, 5 m/s target speed, a 20-second duration, and seed 42.
+
+![At 6 seconds the sensor updates and the readout shows 2.35 m of position error.](figures/interactive-6s.png)
+
+At 6 seconds, the green diamond marks the noisy sample from that update. The orange dot shows the true position.
+
+![At 8 seconds the figure still holds the 6-second measurement and shows 12.02 m of error.](figures/interactive-8s.png)
+
+At 8 seconds, the target has moved another 10 m, while the diamond stays at the 6-second sample. The slider selects the displayed time, and the readout identifies the last update and current error. These are two frames from one seeded demonstration.
+
 ## Verification and limits
 
-The verification rerun reproduced the raw and summary CSVs byte-for-byte and all three plots pixel-for-pixel. All 15 tests passed. The sweeps describe this single-target, constant-velocity simulation over the tested levels. Each sweep held the other factors fixed, so the results do not estimate factor interactions or physical radar accuracy.
+The sweep verification rerun reproduced the raw and summary CSVs byte-for-byte and all three plots pixel-for-pixel. All 15 tests in the suite at the time passed. The sweeps describe this single-target, constant-velocity simulation over the tested levels. Each sweep held the other factors fixed, so the results do not estimate factor interactions or physical radar accuracy.
+
+The later Issue #10 verification recorded 24 passing headless tests. Abdullah also reported checking the slider, Play/Pause, visible noisy and held measurements, and the return to Play at the end in the GUI.

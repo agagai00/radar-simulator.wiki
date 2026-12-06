@@ -4,7 +4,7 @@ How do measurement noise, sensor update rate, and target speed affect position a
 
 ## Scope
 
-Build a Python simulation with one stationary sensor and one target moving at constant velocity. Display the true position and latest measured position separately. Hold the latest measurement until the next sensor update, and measure position error at updates and between updates.
+The Python simulator models one stationary sensor and one target at constant velocity. It records true and measured positions separately, holds each measurement until the next sensor update, and distinguishes error at and between updates.
 
 This first version models position measurements rather than electromagnetic signals. Hardware, multiple targets, missed detections, and Kalman filtering are outside the initial scope.
 
@@ -16,7 +16,7 @@ This first version models position measurements rather than electromagnetic sign
 
 ## Current progress
 
-The project setup was merged through PR #2 (commit `d27772b`). The repository has dependency records, project instructions, an AI assistance log, and starter folders. Simulation code, automated tests, and experiments have not been implemented. No research results are available.
+The baseline model, reproducible parameter sweeps, and interactive Matplotlib view are implemented. The default sweep produced 360 seeded runs across 12 conditions. [[Results]] contains the RMSE table, three sweep graphs, and screenshots of the interactive view. [[Design]] explains how the two entry points share the simulation model.
 
 ## Reading progress
 
@@ -25,9 +25,9 @@ On 2026-11-12, the user confirmed reading the originally supplied source links. 
 ## Notebook pages
 
 - [[Log]]: dated progress, observations, and decisions.
-- [[Design]]: model, planned evaluation, and design reasoning.
+- [[Design]]: model, software architecture, and visualization controls.
 - [[Results]]: verified measurements and reproduction details.
 - [[Reading]]: sources to read, AI-drafted summaries awaiting review, and user-confirmed reviewed sources.
 - [[Appendix]]: side investigations and unresolved course questions.
 
-The [code repository](https://github.com/agagai00/radar-simulator) holds implementation, tests, and the LaTeX report. This wiki has its own Git history. Bibliography entries will live in `paper/bib/references.bib` when the supplied template is imported; the template is not yet in the project.
+The [code repository](https://github.com/agagai00/radar-simulator) holds the implementation, tests, sweep artifacts, and LaTeX report. The paper bibliography is in `paper/bib/references.bib`. This wiki has its own Git history.

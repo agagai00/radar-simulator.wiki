@@ -89,7 +89,7 @@ Only the five additional Codex-suggested sources remain here. Their source readi
 
 The user confirmed reading all originally supplied source links on **2026-11-12**. Five were previously confirmed reviewed on 2026-10-14. These are confirmation dates, not invented reading dates. Specific lecture parts, subsections, and completion of linked exercises were not supplied. Personal source connections were added on 2026-11-13 under My research notes.
 
-The table covers the original eleven sources. The five December 1 sweep sources and six visualization sources reviewed on December 3 are recorded in the subsections below.
+The confirmed reading record includes 22 distinct sources. The table covers the original eleven. The five December 1 sweep sources and six visualization sources reviewed on December 3 are recorded in the subsections below.
 
 | ID | Source read by the user | Latest confirmation | AI summary status |
 | --- | --- | --- | --- |
@@ -342,12 +342,8 @@ Useful material: The formula and definition. Confirm the exact metric and units 
 
 #### Google Scholar
 
-#### Google Scholar
-
 
 Use it to locate papers on radar tracking, noisy position measurements, sampling/update rate, and target motion. Cite the individual paper you read, not the Scholar search page.
-
-#### IEEE Xplore
 
 #### IEEE Xplore
 

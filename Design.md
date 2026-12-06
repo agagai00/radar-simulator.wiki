@@ -2,37 +2,50 @@
 
 ## Status and decisions
 
-This page records the selected scope and proposed implementation. No simulation code has been implemented.
+The implemented simulator uses Python, NumPy for seeded noise, Matplotlib for plotting and interactive controls, and pytest for verification. The model uses one stationary sensor and one constant-velocity target in 2D.
 
-Use Python with NumPy for numerical calculations, Matplotlib for visualization, and pytest for behavior tests. Begin with one fixed sensor and one target moving at constant velocity in 2D. A simplified position-measurement model keeps the initial study focused on noise and stale measurements.
+## Software architecture
+
+```mermaid
+flowchart TD
+    Core["simulation.py · target positions, measurements, errors"]
+    Core --> Sweeps["experiments.py · repeated scenarios and summaries"]
+    Core --> View["visualization.py · one configurable scenario"]
+    Sweeps --> Output["Per-run CSV, summary CSV, three RMSE plots"]
+    View --> UI["Matplotlib figure, slider, and Play/Pause"]
+```
+
+Both entry points call the shared simulation functions. The sweep driver aggregates errors across repeated runs. The interactive view precomputes one run and reads its arrays when the user selects a sample.
+
+## Interactive view
+
+The launch options set noise standard deviation, sensor update interval, target speed, duration, and seed. The view defaults to 1 m noise per coordinate, an update every 3 seconds, 5 m/s target speed, 20 seconds of simulated time, and seed 42.
+
+The figure shows the full true path and all scheduled noisy update samples. The orange circle and green diamond show the true and held positions at the selected time. The slider selects whole-second samples and updates those markers, elapsed time, the last update time, and position error. Play/Pause starts or stops the GUI timer, which advances one sample per tick and returns to Play at the end. Pressing Play again at the last sample restarts at time zero. The timer's 250 ms interval controls display playback; the simulation samples once per second.
 
 ## Target motion
 
-The proposed model is `p(t) = p0 + v * t`, with position in meters, time in seconds, and velocity in meters per second. Known-answer tests should cover initial time, stationary motion, positive and negative velocity components, and rejection of negative elapsed time. For example, `(0, 0)` with velocity `(10, 5)` reaches `(20, 10)` at two seconds. This is a test case, not an experimental result.
+The model is `p(t) = p0 + v * t`, with position in metres, time in seconds, and velocity in metres per second. The sweeps and visualizer start at the origin and use velocity along the x-axis.
 
 ## Measurement updates
 
 At scheduled sensor times, produce a measurement from the current true position. Between updates, hold the latest measurement without prediction. The sensor update interval is `1 / update_rate_hz`.
 
-Before implementation, specify the first measurement time, the handling of times exactly on an update boundary, and how simulation samples align with sensor updates. Keep simulation sampling separate from sensor update rate.
+The first measurement is taken at sample zero. Each subsequent sample whose index is divisible by the update interval receives a new measurement. The update interval in seconds is the interval in steps multiplied by the sample spacing.
 
-## Noise model to finalize
+## Noise model
 
-Configurable additive Gaussian position noise is a candidate starting model. Decide and record whether noise is independent in x and y, what its standard deviation means, and its units. Keep random seeds configurable and record them for every run. These details are proposals, not implemented or experimentally validated choices.
+At each update the simulator adds independent zero-mean Gaussian draws to x and y with a common standard deviation in metres. Each run initializes NumPy's generator with its configured seed.
 
-## Error and experiment plan
+## Error and experiments
 
-Measure Euclidean distance between true position and held measurement. Report error at updates separately from error between updates. RMSE is a proposed summary metric; record the sampling and averaging convention before using it.
-
-Vary noise, update rate, and speed separately while holding the other factors fixed. Record initial position, direction, duration, sampling interval, sensor rate, noise settings, seeds, and repetition count. Decide parameter ranges and repetition counts before running experiments.
-
-The expectation is that greater speed or longer update gaps increase stale-position error. With position noise independent of speed, speed alone is not expected to change instantaneous measurement error at an update. These are hypotheses to test, not findings.
+The code measures Euclidean distance between the true and held positions at each step. The sweeps vary one factor at a time and compute per-run RMSE for all samples, update samples, and samples between updates. The summary reports the mean and sample standard deviation of these RMSE values across seeds. [[Results]] records the settings and measured comparisons.
 
 ## Scope choices
 
 An earlier conversation suggested Kalman filtering and missed detections. The user selected the three beginner questions and a held-measurement baseline instead. Filters, hardware, multiple targets, and full radar signal processing are deferred extensions.
 
-## Design Decisions
+## Original design decisions
 
 The project is a Python-based 2D radar measurement simulation. The initial model uses one stationary sensor and one moving target. It will show the target’s actual position separately from the sensor’s measured position, include measurement noise, and update measurements at a chosen sensor rate.
 

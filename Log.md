@@ -56,3 +56,10 @@ Finish checking the source notes, then implement and test the basic target and m
 ### Final documentation review — 2026-11-13
 
 The user reviewed the wiki pages, source summaries, and personal notes in VS Code and authorized publishing the reviewed changes. The next planned task is the baseline simulation model, with further research as needed. No baseline implementation or experiments are completed by this documentation change.
+
+## Completed implementation and reading audit
+
+- **Issue #5 and PR #6.** The baseline model was integrated at project commit `6da0f70`.
+- **Issue #7 and PR #9.** The sweep driver, tests, CSVs, and RMSE plots were integrated at `7f6bd87`. [[Results]] records the verified run and its code revision.
+- **Issue #10 and PR #11.** The interactive Matplotlib view was integrated at `95323af`. Abdullah implemented the view and tests with AI guidance and reported checking the GUI controls. Codex reviewed the implementation and contributed the CLI seed validation and regression test. The prior verification recorded 24 passing tests.
+- **PR #12.** The project reading-audit log was integrated at `d24ae86`. [[Reading]] records the six Matplotlib visualization sources Abdullah reviewed on December 3, 2026, and shared on December 4.
